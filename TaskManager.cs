@@ -25,5 +25,14 @@ public class TaskManager
         return task;
     }
 
+    public void MarkDone(int id)
+    {
+        var task = _tasks.FirstOrDefault(t => t.Id == id);
+        if (task == null)
+            throw new ArgumentException($"Задача с id={id} не найдена", nameof(id));
+
+        task.Done = true;
+    }
+
     public IReadOnlyList<Task> Tasks => _tasks;
 }
