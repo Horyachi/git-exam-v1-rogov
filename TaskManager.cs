@@ -14,6 +14,9 @@ public class TaskManager
 
     public Task AddTask(string title)
     {
+        if (string.IsNullOrWhiteSpace(title))
+            throw new ArgumentException("Заголовок не может быть пустым", nameof(title));
+
         var task = new Task { Id = _nextId++, Title = title, Done = false };
         _tasks.Add(task);
         return task;
